@@ -44,7 +44,7 @@ Status tints derive from `--tint-strength` (`12%` in dark, `10%` in light) via `
 
 ### Canvas discipline
 
-- Keep the canvas clean — no grid overlays or background textures.
+- **Page grid:** the canvas carries one square `--spacing-grid-dot` dot every `--spacing-grid-cell`, painted in `--color-foreground` at `--grid-dot-strength` (`7%`). It lives on `html` only: cards, code blocks, popovers, and dialogs stay solid, print output omits it, and it never gets stronger than that.
 - No gradients or glows on surfaces, heroes or cards. Hover states change the border or the surface step.
 - `--color-danger` is rose, not red, so errors and `// Bad` lines never read as the Almagre accent. Inline code uses the foreground color for the same reason.
 

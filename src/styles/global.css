@@ -90,6 +90,11 @@
 	--container-content: 46rem;
 	--container-page: 80rem;
 
+	/* Page grid: one square dot per cell, behind the canvas. */
+	--spacing-grid-cell: 24px;
+	--spacing-grid-dot: 2px;
+	--grid-dot-strength: 7%;
+
 	/* Motion */
 	--ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
 	--default-transition-duration: 200ms;
@@ -131,6 +136,13 @@
 @layer base {
 	html {
 		font-synthesis: none;
+		/* Only the top-left quadrant of the conic is painted, which makes the dot square. */
+		background-image: conic-gradient(
+			at var(--spacing-grid-dot) var(--spacing-grid-dot),
+			transparent 75%,
+			color-mix(in srgb, var(--color-foreground) var(--grid-dot-strength), transparent) 0
+		);
+		background-size: var(--spacing-grid-cell) var(--spacing-grid-cell);
 	}
 
 	:is(h1, h2, h3, h4) {
@@ -561,6 +573,10 @@
 		--color-muted: #665d58;
 		--color-accent: #1c1817;
 		color-scheme: light;
+	}
+
+	html {
+		background-image: none;
 	}
 
 	body {
